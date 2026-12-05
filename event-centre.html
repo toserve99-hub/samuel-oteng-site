@@ -157,6 +157,12 @@ footer a{text-underline-offset:.25em}
 .est-line button{background:none;border:0;color:var(--accent);font:500 .9rem var(--sans);text-decoration:underline;cursor:pointer;margin-left:.4rem}
 @media (max-width:860px){.quote-grid{grid-template-columns:1fr}.total-box{position:static}}
 .callbar{display:none}
+#dash{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+#dash .dash-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:calc(env(safe-area-inset-top,0px) + .6rem) clamp(1rem,4vw,2rem) .6rem;background:var(--band);color:var(--band-muted);font-size:.9rem;border-bottom:1px solid rgba(243,238,228,.15)}
+#dash .dash-bar a{color:var(--band-ink);font-weight:500;text-underline-offset:.25em}
+#dash iframe{flex:1;width:100%;border:0;display:block}
+body.dash-open{overflow:hidden}
+body.dash-open .callbar{display:none}
 @media (max-width:860px){.find-grid{grid-template-columns:1fr}}
 @media (max-width:700px){
   .callbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:20;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--band)}
@@ -347,9 +353,13 @@ footer a{text-underline-offset:.25em}
 <footer>
   <div class="wrap">
     <span>© 2026 JESAM PUB &amp; EVENT CENTRE, Abakoase</span>
-    <a href="index.html">Back to Samuel Kwame Oteng's website</a>
+    <span><a href="#dashboard">Bookings dashboard</a> &nbsp;·&nbsp; <a href="index.html">Back to Samuel Kwame Oteng's website</a></span>
   </div>
 </footer>
+
+<div id="dash" hidden role="dialog" aria-modal="true" aria-label="Bookings dashboard">
+  <div class="dash-bar"><span>JESAM bookings dashboard</span><a href="#top" id="dash-close">Close and return to the page</a></div>
+</div>
 
 <div class="callbar"><a href="tel:+233248178113">Call us</a><a href="https://wa.me/233248178113" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
 
@@ -514,6 +524,19 @@ footer a{text-underline-offset:.25em}
     s.setAttribute('data-cf-beacon', JSON.stringify({ token: CONFIG.ANALYTICS_TOKEN }));
     document.head.append(s);
   }
+
+  // Bookings dashboard, opened from the footer link or by visiting event-centre.html#dashboard
+  const dash = $('#dash');
+  function syncDash() {
+    const open = location.hash === '#dashboard';
+    if (open && !dash.querySelector('iframe')) dash.append(el('iframe', { src: 'dashboard.html', title: 'Bookings dashboard' }));
+    dash.hidden = !open;
+    document.body.classList.toggle('dash-open', open);
+    if (open) dash.querySelector('iframe').focus();
+  }
+  window.addEventListener('hashchange', syncDash);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dash.hidden && !dash.querySelector('iframe').contentDocument?.querySelector('dialog[open]')) location.hash = 'top'; });
+  syncDash();
 
   // Hide menu links for sections that are empty
   document.querySelectorAll('.nav-links a[href^="#"]').forEach(a => {
