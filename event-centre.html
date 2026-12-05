@@ -10,6 +10,10 @@
 <meta property="og:title" content="JESAM PUB &amp; EVENT CENTRE">
 <meta property="og:description" content="Abakoase, Atiwa East, Eastern Region. We host all kinds of events. Call 0248178113 or 0542879185 to book.">
 <meta property="og:url" content="https://toserve99-hub.github.io/samuel-oteng-site/event-centre.html">
+<meta property="og:image" content="https://toserve99-hub.github.io/samuel-oteng-site/event-centre-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EventVenue","name":"JESAM PUB & EVENT CENTRE","telephone":["+233248178113","+233542879185"],"email":"osk2013@yahoo.com","address":{"@type":"PostalAddress","addressLocality":"Abakoase, Atiwa East","addressRegion":"Eastern Region","addressCountry":"GH"},"url":"https://toserve99-hub.github.io/samuel-oteng-site/event-centre.html"}</script>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -98,6 +102,48 @@ footer{background:var(--band);color:var(--band-muted);padding:2rem 0;font-size:.
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem 2rem}
 footer a{text-underline-offset:.25em}
 
+.pub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 2rem}
+.pub-col{border-top:1px solid var(--ink);padding:1rem 0 1.5rem}
+.pub-col h3{font-size:1.4rem;margin-bottom:.6rem}
+.pub-col ul{list-style:none;color:var(--muted)}
+.pub-col li{padding:.2rem 0}
+#prices{background:var(--surface);border-block:1px solid var(--rule)}
+.pkgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
+.pkg{background:var(--bg);border:1px solid var(--rule);border-top:4px solid var(--accent);padding:1.5rem}
+.pkg h3{font-size:1.4rem}
+.pkg .price{font-family:var(--serif);font-size:1.7rem;color:var(--accent);margin:.4rem 0 1rem}
+.pkg ul{list-style:none;color:var(--muted);font-size:.97rem}
+.pkg li{padding:.3rem 0;border-top:1px solid var(--rule)}
+.find-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(1.5rem,4vw,3rem);align-items:start}
+.find-grid p{margin-bottom:1rem}
+.find-grid .btns{margin-top:1.25rem}
+#map-box iframe{width:100%;height:340px;border:1px solid var(--rule);display:block}
+#reviews{background:var(--surface);border-block:1px solid var(--rule)}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.quotes blockquote{font-family:var(--serif);font-size:1.25rem;line-height:1.4;border-left:3px solid var(--accent-soft);padding-left:1.25rem}
+.quotes cite{display:block;font:500 .9rem var(--sans);color:var(--muted);margin-top:.6rem}
+.deposit{margin-top:1.75rem;padding:1rem 1.25rem;border-left:3px solid var(--accent-soft);background:var(--bg)}
+.cal{border:1px solid var(--rule);background:var(--bg);padding:1rem;margin-bottom:1.5rem}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem}
+.cal-head strong{font-family:var(--serif);font-size:1.2rem;font-weight:500}
+.cal-head button{background:none;border:1px solid var(--rule);color:var(--ink);width:2.4rem;height:2.4rem;cursor:pointer;font-size:1.1rem}
+.cal-grid,.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal-days span{font-size:.78rem;color:var(--muted);padding:.2rem 0}
+.day{padding:.55rem 0;border:1px solid transparent;background:transparent;color:var(--ink);font:400 .95rem var(--sans);cursor:pointer}
+.day:hover:not(:disabled){border-color:var(--accent)}
+.day:disabled{color:var(--muted);opacity:.45;cursor:not-allowed}
+.day.taken{text-decoration:line-through;background:var(--rule)}
+.day.sel{background:var(--ink);color:var(--bg)}
+.cal-note{font-size:.85rem;color:var(--muted);margin-top:.6rem}
+.callbar{display:none}
+@media (max-width:860px){.find-grid{grid-template-columns:1fr}}
+@media (max-width:700px){
+  .callbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:20;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--band)}
+  .callbar a{padding:.95rem;text-align:center;color:var(--band-ink);text-decoration:none;font:600 1rem var(--sans)}
+  .callbar a+a{background:var(--band-accent);color:#181A2B}
+  footer{padding-bottom:5.5rem}
+}
+
 @media (max-width:860px){
   #contact .wrap{grid-template-columns:1fr}
   .pair{grid-template-columns:1fr}
@@ -112,7 +158,10 @@ footer a{text-underline-offset:.25em}
     <a href="#top" class="logo">JESAM Event Centre</a>
     <ul class="nav-links">
       <li><a href="#events">Events</a></li>
+      <li><a href="#pub">Pub</a></li>
+      <li><a href="#prices">Prices</a></li>
       <li><a href="#photos">Photos</a></li>
+      <li><a href="#find">Find us</a></li>
       <li><a href="#contact">Book</a></li>
       <li><a href="index.html">Samuel Kwame Oteng</a></li>
     </ul>
@@ -147,6 +196,21 @@ footer a{text-underline-offset:.25em}
   </div>
 </section>
 
+<section id="pub" hidden>
+  <div class="wrap">
+    <h2>The pub</h2>
+    <div class="pub-grid" id="pub-body"></div>
+  </div>
+</section>
+
+<section id="prices" hidden>
+  <div class="wrap">
+    <h2>Packages and prices</h2>
+    <div class="pkgs" id="pkg-list"></div>
+    <p class="note" id="pkg-note" hidden></p>
+  </div>
+</section>
+
 <section id="photos">
   <div class="wrap">
     <h2>Photos</h2>
@@ -155,23 +219,60 @@ footer a{text-underline-offset:.25em}
   </div>
 </section>
 
+<section id="find">
+  <div class="wrap">
+    <h2>Find us</h2>
+    <div class="find-grid">
+      <div>
+        <p><strong>Abakoase, Atiwa East, Eastern Region, Ghana</strong></p>
+        <p id="landmark" hidden></p>
+        <p class="note">Tap the button for directions on your phone, or call us and we will guide you.</p>
+        <div class="btns">
+          <a class="btn solid" id="dir-link" href="https://www.google.com/maps/search/?api=1&amp;query=Abakoase%2C+Atiwa+East%2C+Eastern+Region%2C+Ghana" target="_blank" rel="noopener noreferrer">Get directions</a>
+          <a class="btn" id="gp-link" href="#" target="_blank" rel="noopener noreferrer" hidden>See us on Google</a>
+        </div>
+      </div>
+      <div id="map-box" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" hidden>
+  <div class="wrap">
+    <h2>What our clients say</h2>
+    <div class="quotes" id="quote-list"></div>
+  </div>
+</section>
+
 <section id="contact">
   <div class="wrap">
     <div class="intro">
-      <h2>Book your event</h2>
-      <p>Tell us the date and the kind of event, and we will get back to you. You can also call or message us on WhatsApp.</p>
+      <h2>Book the centre</h2>
+      <p>Fill in the booking form and we will call you to confirm the date and arrangements. A date is only confirmed once we have spoken to you. You can also call or message us on WhatsApp.</p>
       <dl class="details">
         <div><dt>Phone</dt><dd><a href="tel:+233248178113">0248178113</a><br><a href="tel:+233542879185">0542879185</a></dd></div>
         <div><dt>WhatsApp</dt><dd><a href="https://wa.me/233248178113" target="_blank" rel="noopener noreferrer">Message 0248178113</a></dd></div>
         <div><dt>Email</dt><dd><a href="mailto:osk2013@yahoo.com">osk2013@yahoo.com</a><br><a href="mailto:toserve99@gmail.com">toserve99@gmail.com</a></dd></div>
         <div><dt>Location</dt><dd>Abakoase, Atiwa East, Eastern Region<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Abakoase%2C+Atiwa+East%2C+Eastern+Region%2C+Ghana" target="_blank" rel="noopener noreferrer">Find us on Google Maps</a></dd></div>
       </dl>
+      <div class="deposit" id="deposit" hidden></div>
     </div>
 
+    <div class="bookcol">
+    <div class="cal" id="cal" hidden>
+      <div class="cal-head"><button type="button" id="cal-prev" aria-label="Previous month">&lsaquo;</button><strong id="cal-title"></strong><button type="button" id="cal-next" aria-label="Next month">&rsaquo;</button></div>
+      <div class="cal-days"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <p class="cal-note">Struck-through dates are already booked. Tap a free date to choose it.</p>
+    </div>
     <form id="booking" novalidate>
       <div class="pair">
-        <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="name">Your full name</label><input id="name" name="name" autocomplete="name" required></div>
         <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+      </div>
+      <div class="pair">
+        <div class="field"><label for="email">Email (optional)</label><input id="email" name="email" type="email" autocomplete="email"></div>
+        <div class="field"><label for="guests">Expected number of guests</label><input id="guests" name="guests" type="number" min="1" inputmode="numeric"></div>
       </div>
       <div class="pair">
         <div class="field">
@@ -186,13 +287,14 @@ footer a{text-underline-offset:.25em}
             <option>Other event</option>
           </select>
         </div>
-        <div class="field"><label for="date">Event date</label><input id="date" name="date" type="date"></div>
+        <div class="field"><label for="date">Event date</label><input id="date" name="date" type="date" required></div>
       </div>
-      <div class="field"><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+      <div class="field"><label for="message">Other details (optional)</label><textarea id="message" name="message" placeholder="Start and end time, number of days, special requests"></textarea></div>
       <input name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-      <button class="btn solid" type="submit" id="send">Send enquiry</button>
+      <button class="btn solid" type="submit" id="send">Submit booking request</button>
       <p class="status" id="status" role="status"></p>
     </form>
+    </div>
   </div>
 </section>
 </main>
@@ -204,27 +306,143 @@ footer a{text-underline-offset:.25em}
   </div>
 </footer>
 
+<div class="callbar"><a href="tel:+233248178113">Call us</a><a href="https://wa.me/233248178113" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
+
 <script>
-  // Enquiry form: sends to the same Formspree address as the main site.
-  // If sending fails, visitors are asked to phone or email instead.
+  // ===== EDIT THIS BLOCK: details that appear on the page =====
+  // Anything left empty is hidden, so the page never shows blank sections.
+  const CONFIG = {
+    // Booking back end (Google Sheet + Apps Script). Paste the web app URL here after setup.
+    // While empty, booking requests are sent by email through Formspree and no calendar is shown.
+    APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzZiXPnc6unXqZn4WVhGsorSmn-eVf6q_qNC14S0SjjM7N5YVuZM6cgSBstwwCr9K3mdg/exec',
+    LANDMARK: '',            // e.g. 'Opposite the market, near the main junction'
+    LAT: '', LNG: '',        // GPS coordinates, e.g. LAT: '6.2000', LNG: '-0.5000'
+    GOOGLE_PROFILE_URL: '',  // your Google Maps / Business Profile link
+    PUB: {
+      hours: [],             // e.g. ['Monday to Friday: 4pm to 11pm', 'Saturday and Sunday: 12pm to midnight']
+      food: [],              // e.g. ['Banku and tilapia', 'Jollof and chicken']
+      drinks: [],            // e.g. ['Soft drinks', 'Beer', 'Palm wine']
+      nights: []             // e.g. ['Friday: live music', 'Saturday: games night']
+    },
+    PACKAGES: [],            // e.g. [{ name: 'Hall only', price: 'From GHS 1,500', includes: ['Hall for one day', 'Chairs and tables'] }]
+    PACKAGES_NOTE: '',       // e.g. 'Prices depend on the date and number of guests. Call for a quote.'
+    DEPOSIT: '',             // e.g. 'A deposit secures your date. Pay by Mobile Money to 024xxxxxxx (Name).'
+    TESTIMONIALS: []         // e.g. [{ quote: 'Everything was well organised.', name: 'Ama, wedding client' }]
+  };
+  // Formspree address, used only when APPS_SCRIPT_URL is empty.
   const FORM_ENDPOINT = 'https://formspree.io/f/xyekbnly';
-  const form = document.getElementById('booking');
-  const status = document.getElementById('status');
-  form.addEventListener('submit', e => {
+
+  const $ = s => document.querySelector(s);
+  const el = (t, props = {}, kids = []) => { const n = Object.assign(document.createElement(t), props); n.append(...kids); return n; };
+  const list = a => (Array.isArray(a) ? a : []).filter(x => String(x).trim());
+
+  // Pub
+  const col = (title, items) => items.length ? el('div', { className: 'pub-col' }, [el('h3', { textContent: title }), el('ul', {}, items.map(t => el('li', { textContent: t })))]) : null;
+  const cols = [col('Opening hours', list(CONFIG.PUB.hours)), col('Food', list(CONFIG.PUB.food)), col('Drinks', list(CONFIG.PUB.drinks)), col('Music and games', list(CONFIG.PUB.nights))].filter(Boolean);
+  if (cols.length) { $('#pub-body').replaceChildren(...cols); $('#pub').hidden = false; }
+
+  // Packages and prices
+  const pk = CONFIG.PACKAGES.filter(p => p && p.name);
+  if (pk.length) {
+    $('#pkg-list').replaceChildren(...pk.map(p => el('article', { className: 'pkg' }, [
+      el('h3', { textContent: p.name }),
+      p.price ? el('p', { className: 'price', textContent: p.price }) : null,
+      el('ul', {}, list(p.includes).map(t => el('li', { textContent: t })))
+    ].filter(Boolean))));
+    if (CONFIG.PACKAGES_NOTE) { $('#pkg-note').textContent = CONFIG.PACKAGES_NOTE; $('#pkg-note').hidden = false; }
+    $('#prices').hidden = false;
+  }
+
+  // Directions and map
+  if (CONFIG.LANDMARK) { $('#landmark').textContent = CONFIG.LANDMARK; $('#landmark').hidden = false; }
+  const lat = parseFloat(CONFIG.LAT), lng = parseFloat(CONFIG.LNG);
+  if (!isNaN(lat) && !isNaN(lng)) {
+    $('#dir-link').href = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+    $('#map-box').replaceChildren(el('iframe', { src: `https://maps.google.com/maps?q=${lat},${lng}&z=16&output=embed`, title: 'Map showing JESAM PUB & EVENT CENTRE', loading: 'lazy' }));
+    $('#map-box').hidden = false;
+  }
+  if (CONFIG.GOOGLE_PROFILE_URL) { $('#gp-link').href = CONFIG.GOOGLE_PROFILE_URL; $('#gp-link').hidden = false; }
+
+  // Testimonials and deposit
+  const qs = CONFIG.TESTIMONIALS.filter(t => t && t.quote);
+  if (qs.length) {
+    $('#quote-list').replaceChildren(...qs.map(t => el('blockquote', {}, [t.quote, t.name ? el('cite', { textContent: t.name }) : null].filter(Boolean))));
+    $('#reviews').hidden = false;
+  }
+  if (CONFIG.DEPOSIT) { $('#deposit').textContent = CONFIG.DEPOSIT; $('#deposit').hidden = false; }
+
+  // Hide menu links for sections that are empty
+  document.querySelectorAll('.nav-links a[href^="#"]').forEach(a => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t && t.hidden) a.parentElement.hidden = true;
+  });
+
+  // Booking form and availability calendar
+  const form = $('#booking'), status = $('#status');
+  const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const todayIso = iso(new Date());
+  form.date.min = todayIso;
+  let booked = new Set();
+  const view = new Date(); view.setDate(1);
+
+  function drawCal() {
+    const y = view.getFullYear(), m = view.getMonth();
+    $('#cal-title').textContent = view.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+    const cells = [];
+    for (let i = 0; i < new Date(y, m, 1).getDay(); i++) cells.push(el('span'));
+    for (let d = 1; d <= new Date(y, m + 1, 0).getDate(); d++) {
+      const s = iso(new Date(y, m, d)), taken = booked.has(s);
+      const b = el('button', { type: 'button', textContent: d, disabled: taken || s < todayIso,
+        className: 'day' + (taken ? ' taken' : '') + (s === form.date.value ? ' sel' : ''), title: taken ? 'Already booked' : '' });
+      b.onclick = () => { form.date.value = s; status.textContent = ''; drawCal(); };
+      cells.push(b);
+    }
+    $('#cal-grid').replaceChildren(...cells);
+  }
+  $('#cal-prev').onclick = () => { view.setMonth(view.getMonth() - 1); drawCal(); };
+  $('#cal-next').onclick = () => { view.setMonth(view.getMonth() + 1); drawCal(); };
+  form.date.addEventListener('change', () => {
+    if (booked.has(form.date.value)) { status.textContent = 'Sorry, that date is already booked. Please choose another date.'; form.date.value = ''; }
+    drawCal();
+  });
+  async function loadBooked() {
+    if (!CONFIG.APPS_SCRIPT_URL) return;
+    try {
+      const j = await (await fetch(CONFIG.APPS_SCRIPT_URL)).json();
+      booked = new Set(j.booked || []);
+      $('#cal').hidden = false; drawCal();
+    } catch {}
+  }
+  loadBooked();
+
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     const f = new FormData(form);
-    const missing = ['name','phone','kind','message'].filter(k => !String(f.get(k)).trim());
-    if (missing.length) {
-      status.textContent = 'Please fill in your name, phone number, type of event and message.';
-      form[missing[0]].focus();
-      return;
-    }
+    const missing = ['name','phone','kind','date'].filter(k => !String(f.get(k)).trim());
+    if (missing.length) { status.textContent = 'Please fill in your name, phone number, type of event and event date.'; form[missing[0]].focus(); return; }
+    if (f.get('email') && !form.email.checkValidity()) { status.textContent = 'Please enter a valid email address, or leave it blank.'; form.email.focus(); return; }
     if (f.get('_gotcha')) return;
+    if (booked.has(f.get('date'))) { status.textContent = 'Sorry, that date is already booked. Please choose another date.'; return; }
     status.textContent = 'Sending...';
-    fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ name: f.get('name'), phone: f.get('phone'), event_type: f.get('kind'), event_date: f.get('date') || 'Not given', message: f.get('message'), _subject: 'JESAM Event Centre enquiry: ' + f.get('kind') + ' from ' + f.get('name') }) })
-      .then(r => { if (!r.ok) throw 0; form.reset(); status.textContent = 'Thank you. We have received your enquiry and will contact you soon.'; })
-      .catch(() => { status.textContent = 'Your enquiry could not be sent. Please call 0248178113 or email osk2013@yahoo.com.'; });
+    const data = { name: f.get('name'), phone: f.get('phone'), email: f.get('email') || '', kind: f.get('kind'), date: f.get('date'), guests: f.get('guests') || '', details: f.get('message') || '' };
+    try {
+      if (CONFIG.APPS_SCRIPT_URL) {
+        const j = await (await fetch(CONFIG.APPS_SCRIPT_URL, { method: 'POST', body: JSON.stringify(data) })).json();
+        if (!j.ok) {
+          if (j.error === 'taken') { loadBooked(); status.textContent = 'Sorry, that date has just been booked. Please choose another date.'; return; }
+          throw 0;
+        }
+      } else {
+        const body = { name: data.name, phone: data.phone, email: data.email || 'Not given', event_type: data.kind, event_date: data.date, guests: data.guests || 'Not given', details: data.details || 'None', _subject: 'JESAM booking request: ' + data.kind + ' on ' + data.date + ' from ' + data.name };
+        if (data.email) body._replyto = data.email;
+        const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) });
+        if (!r.ok) throw 0;
+      }
+      form.reset(); drawCal();
+      status.textContent = 'Thank you. Your booking request has been received. ' + (data.email && CONFIG.APPS_SCRIPT_URL ? 'A confirmation email is on its way. ' : '') + 'We will call you to confirm the date.';
+    } catch {
+      status.textContent = 'Your request could not be sent. Please call 0248178113 or email osk2013@yahoo.com.';
+    }
   });
 </script>
 <script>
