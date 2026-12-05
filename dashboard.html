@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Bookings dashboard | JESAM PUB &amp; EVENT CENTRE</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F2EA; --surface:#FDFBF7; --ink:#181A2B; --muted:#55576A;
+  --accent:#86590C; --accent-soft:#C8973A; --rule:rgba(24,26,43,.15);
+  --band:#181A2B; --band-ink:#F3EEE4; --band-muted:#B8BACB; --band-accent:#E3B863;
+  --ok:#2E6B3F; --warn:#9A4A0B; --bad:#8E2A2A;
+  --serif:'Newsreader',Georgia,serif; --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#12131D; --surface:#1A1B29; --ink:#F1ECE2; --muted:#A9ABBD; --accent:#E3B863; --rule:rgba(241,236,226,.17);
+  --band:#0B0C14; --ok:#7CC48F; --warn:#E3A35F; --bad:#E58A8A; color-scheme:dark;
+}}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.15}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.65rem 1.1rem;font:500 .93rem var(--sans);border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn:disabled{opacity:.5;cursor:wait}
+input,select,textarea{width:100%;padding:.6rem .7rem;font:400 .97rem var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--muted);border-radius:0}
+textarea{resize:vertical;min-height:2.6rem}
+label{display:block;font-size:.8rem;font-weight:500;color:var(--muted);margin-bottom:.25rem}
+
+header{background:var(--band);color:var(--band-ink);padding:calc(env(safe-area-inset-top,0px) + 1rem) 0 1rem}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem}
+header h1{font-size:1.35rem}
+header h1 small{display:block;font:400 .82rem var(--sans);color:var(--band-muted)}
+header .btn{border-color:var(--band-muted);color:var(--band-ink)}
+header .btn.solid{background:var(--band-accent);border-color:var(--band-accent);color:#181A2B}
+header .actions{display:flex;flex-wrap:wrap;gap:.5rem}
+
+#login{max-width:380px;margin:12vh auto 0;padding:0 1.25rem}
+#login h1{font-size:2rem;margin-bottom:.4rem}
+#login p{color:var(--muted);margin-bottom:1.5rem}
+#login .row{margin-bottom:1rem}
+.check{display:flex;align-items:center;gap:.5rem;font-size:.92rem;color:var(--muted);margin-bottom:1.25rem}
+.check input{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
+.msg{min-height:1.4em;margin-top:.75rem;font-size:.92rem;color:var(--bad)}
+
+.tiles{display:flex;flex-wrap:wrap;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:1.5rem 0}
+.tile{background:var(--surface);padding:1rem 1.1rem;flex:1 1 160px}
+.tile .k{font-size:.82rem;color:var(--muted)}
+.tile .v{font-family:var(--serif);font-size:1.75rem;line-height:1.2;margin-top:.15rem}
+.tile .v.owe{color:var(--warn)}
+
+.bar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.35rem}
+.tabs button{padding:.45rem .85rem;font:500 .88rem var(--sans);border:1px solid var(--rule);background:transparent;color:var(--muted);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar input{max-width:240px}
+
+.month{font-family:var(--serif);font-size:1.25rem;margin:1.75rem 0 .6rem;padding-bottom:.35rem;border-bottom:1px solid var(--ink)}
+.card{background:var(--surface);border:1px solid var(--rule);display:grid;grid-template-columns:4.5rem 1fr;margin-bottom:.75rem}
+.card.cancelled{opacity:.6}
+.when{border-right:1px solid var(--rule);text-align:center;padding:.9rem .25rem}
+.when .d{font-family:var(--serif);font-size:1.9rem;line-height:1}
+.when .w,.when .m{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.body{padding:.9rem 1rem 1rem;min-width:0}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem .75rem}
+.top h2{font-size:1.25rem}
+.pill{font-size:.75rem;font-weight:600;padding:.15rem .55rem;border:1px solid currentColor;text-transform:uppercase;letter-spacing:.04em}
+.pill.Pending{color:var(--warn)} .pill.Confirmed{color:var(--ok)} .pill.Completed{color:var(--muted)} .pill.Cancelled{color:var(--bad)}
+.who{color:var(--muted);font-size:.95rem;margin:.2rem 0 .5rem}
+.who a{color:var(--ink);text-underline-offset:.2em;margin-right:.6rem}
+details{font-size:.9rem;color:var(--muted);margin-bottom:.75rem}
+details summary{cursor:pointer;color:var(--accent);font-weight:500}
+details p{margin-top:.35rem;white-space:pre-wrap}
+.edit{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;align-items:end}
+.edit .notes{grid-column:1/-1}
+.bal{font-family:var(--serif);font-size:1.2rem;padding:.35rem 0}
+.bal.owe{color:var(--warn)} .bal.paid{color:var(--ok)}
+.save-row{grid-column:1/-1;display:flex;align-items:center;gap:.75rem}
+.save-row span{font-size:.88rem;color:var(--muted)}
+.empty{color:var(--muted);padding:2rem 0;text-align:center}
+@media (max-width:640px){.edit{grid-template-columns:1fr 1fr}.bar input{max-width:none}}
+
+dialog{border:1px solid var(--rule);background:var(--surface);color:var(--ink);padding:1.5rem;width:min(560px,94vw);margin:auto}
+dialog::backdrop{background:rgba(10,10,20,.55)}
+dialog h2{font-size:1.5rem;margin-bottom:1rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.grid2 .full{grid-column:1/-1}
+.dlg-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.25rem}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <h1>Bookings dashboard</h1>
+  <p>JESAM PUB &amp; EVENT CENTRE. Enter the dashboard password to see your bookings.</p>
+  <form id="login-form">
+    <div class="row"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div>
+    <label class="check"><input type="checkbox" id="remember" checked> Remember on this phone or computer</label>
+    <button class="btn solid" type="submit" id="login-btn">Open dashboard</button>
+    <p class="msg" id="login-msg" role="alert"></p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <div class="wrap">
+      <h1>Bookings<small id="updated"></small></h1>
+      <div class="actions">
+        <button class="btn solid" type="button" id="add-btn">Add a booking</button>
+        <button class="btn" type="button" id="refresh">Refresh</button>
+        <button class="btn" type="button" id="logout">Log out</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="tiles" id="tiles"></div>
+    <div class="bar">
+      <div class="tabs" id="tabs" role="group" aria-label="Show"></div>
+      <input type="search" id="search" placeholder="Search name or phone" aria-label="Search name or phone">
+    </div>
+    <div id="list"></div>
+  </main>
+</div>
+
+<dialog id="add-dlg">
+  <form id="add-form" method="dialog">
+    <h2>Add a booking</h2>
+    <div class="grid2">
+      <div><label for="a-name">Client name</label><input id="a-name" name="name" required></div>
+      <div><label for="a-phone">Phone</label><input id="a-phone" name="phone" type="tel" required></div>
+      <div><label for="a-kind">Type of event</label><select id="a-kind" name="kind" required></select></div>
+      <div><label for="a-date">Event date</label><input id="a-date" name="date" type="date" required></div>
+      <div><label for="a-guests">Guests</label><input id="a-guests" name="guests" type="number" min="1" inputmode="numeric"></div>
+      <div><label for="a-status">Status</label><select id="a-status" name="status"></select></div>
+      <div><label for="a-price">Agreed price</label><input id="a-price" name="price" inputmode="decimal"></div>
+      <div><label for="a-deposit">Deposit paid</label><input id="a-deposit" name="deposit" inputmode="decimal"></div>
+      <div class="full"><label for="a-notes">Notes</label><textarea id="a-notes" name="notes"></textarea></div>
+    </div>
+    <p class="msg" id="add-msg" role="alert"></p>
+    <div class="dlg-actions">
+      <button class="btn" type="button" id="add-cancel">Cancel</button>
+      <button class="btn solid" type="submit" id="add-save">Save booking</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  // Same web app URL as on event-centre.html
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzZiXPnc6unXqZn4WVhGsorSmn-eVf6q_qNC14S0SjjM7N5YVuZM6cgSBstwwCr9K3mdg/exec';
+  const CURRENCY = 'GHS';
+  const KINDS = ['Wedding or reception', 'Birthday or anniversary', 'Funeral or memorial', 'Church programme', 'Conference or workshop', 'Other event'];
+  const STATUSES = ['Pending', 'Confirmed', 'Completed', 'Cancelled'];
+
+  const $ = s => document.querySelector(s);
+  const el = (t, props = {}, kids = []) => { const n = Object.assign(document.createElement(t), props); n.append(...kids.filter(k => k !== null && k !== undefined && k !== false)); return n; };
+  const store = {
+    get() { try { return localStorage.getItem('jesam_dash_key') || sessionStorage.getItem('jesam_dash_key') || ''; } catch { return ''; } },
+    set(v, keep) { try { (keep ? localStorage : sessionStorage).setItem('jesam_dash_key', v); } catch {} },
+    clear() { try { localStorage.removeItem('jesam_dash_key'); sessionStorage.removeItem('jesam_dash_key'); } catch {} }
+  };
+  let key = store.get(), bookings = [], tab = 'upcoming';
+
+  const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const today = iso(new Date());
+  const toDate = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const money = n => CURRENCY + ' ' + Math.round(n).toLocaleString('en-US');
+  const num = v => { const n = parseFloat(String(v).replace(/[^0-9.]/g, '')); return isNaN(n) ? 0 : n; };
+  const waNumber = p => { const d = String(p).replace(/\D/g, ''); return d.startsWith('0') ? '233' + d.slice(1) : d; };
+  const active = b => b.status !== 'Cancelled';
+  const upcoming = b => active(b) && b.date >= today;
+
+  async function api(body) {
+    const r = await fetch(APPS_SCRIPT_URL, { method: 'POST', body: JSON.stringify({ ...body, key }) });
+    return r.json();
+  }
+
+  async function load() {
+    $('#refresh').disabled = true;
+    try {
+      const j = await api({ action: 'list' });
+      if (!j.ok) { if (j.error === 'wrong_password') return logout('Wrong password. Please try again.'); throw 0; }
+      bookings = j.bookings;
+      $('#updated').textContent = 'Updated ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+      render();
+    } catch {
+      $('#updated').textContent = 'Could not load bookings. Check your internet and tap Refresh.';
+    } finally { $('#refresh').disabled = false; }
+  }
+
+  function render() {
+    const up = bookings.filter(upcoming);
+    const owed = bookings.filter(active).reduce((s, b) => s + Math.max(0, num(b.price) - num(b.deposit)), 0);
+    const tiles = [
+      ['Upcoming events', up.length],
+      ['Waiting for your call', up.filter(b => b.status === 'Pending').length],
+      ['Agreed value, upcoming', money(up.reduce((s, b) => s + num(b.price), 0))],
+      ['Deposits received, upcoming', money(up.reduce((s, b) => s + num(b.deposit), 0))],
+      ['Balance still owed', money(owed), owed > 0 ? 'owe' : '']
+    ];
+    $('#tiles').replaceChildren(...tiles.map(([k, v, c]) => el('div', { className: 'tile' }, [el('div', { className: 'k', textContent: k }), el('div', { className: 'v ' + (c || ''), textContent: v })])));
+
+    const tabs = [['upcoming', 'Upcoming'], ['pending', 'Waiting for a call'], ['owed', 'Balance owed'], ['past', 'Past'], ['cancelled', 'Cancelled'], ['all', 'All']];
+    $('#tabs').replaceChildren(...tabs.map(([id, label]) => {
+      const b = el('button', { type: 'button', textContent: label });
+      b.setAttribute('aria-pressed', id === tab);
+      b.onclick = () => { tab = id; render(); };
+      return b;
+    }));
+
+    const q = $('#search').value.trim().toLowerCase();
+    const filters = {
+      upcoming, all: () => true,
+      pending: b => upcoming(b) && b.status === 'Pending',
+      owed: b => active(b) && num(b.price) - num(b.deposit) > 0,
+      past: b => active(b) && b.date < today,
+      cancelled: b => b.status === 'Cancelled'
+    };
+    let rows = bookings.filter(filters[tab]).filter(b => !q || (b.name + ' ' + b.phone).toLowerCase().includes(q));
+    rows.sort((a, b) => tab === 'past' ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date));
+
+    if (!rows.length) { $('#list').replaceChildren(el('p', { className: 'empty', textContent: bookings.length ? 'No bookings here.' : 'No bookings yet. New requests from the website will appear here.' })); return; }
+    const out = []; let lastMonth = '';
+    rows.forEach(b => {
+      const d = b.date ? toDate(b.date) : null;
+      const m = d ? d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : 'No date';
+      if (m !== lastMonth) { out.push(el('h3', { className: 'month', textContent: m })); lastMonth = m; }
+      out.push(card(b, d));
+    });
+    $('#list').replaceChildren(...out);
+  }
+
+  function card(b, d) {
+    const status = el('select', {}, STATUSES.map(s => el('option', { value: s, textContent: s, selected: s === b.status })));
+    const price = el('input', { inputMode: 'decimal', value: b.price === '' ? '' : b.price, placeholder: b.estimate ? 'Est. ' + b.estimate : '' });
+    const deposit = el('input', { inputMode: 'decimal', value: b.deposit === '' ? '' : b.deposit });
+    const notes = el('textarea', { value: b.notes, rows: 1 });
+    const bal = el('div', { className: 'bal' });
+    const showBal = () => {
+      const p = num(price.value), dp = num(deposit.value);
+      if (!p) { bal.textContent = '—'; bal.className = 'bal'; return; }
+      const left = p - dp;
+      bal.textContent = left > 0 ? money(left) : 'Paid';
+      bal.className = 'bal ' + (left > 0 ? 'owe' : 'paid');
+    };
+    price.oninput = deposit.oninput = showBal; showBal();
+    const msg = el('span');
+    const save = el('button', { type: 'button', className: 'btn solid', textContent: 'Save' });
+    save.onclick = async () => {
+      save.disabled = true; msg.textContent = 'Saving...';
+      try {
+        const j = await api({ action: 'update', row: b.row, status: status.value, price: price.value, deposit: deposit.value, notes: notes.value });
+        if (!j.ok) throw 0;
+        Object.assign(b, { status: status.value, price: price.value === '' ? '' : num(price.value), deposit: deposit.value === '' ? '' : num(deposit.value), notes: notes.value });
+        render();
+      } catch { msg.textContent = 'Not saved. Check your internet and try again.'; save.disabled = false; }
+    };
+
+    const field = (label, input, extra) => { const id = 'f' + b.row + label.replace(/\W/g, ''); input.id = id; return el('div', { className: extra || '' }, [el('label', { htmlFor: id, textContent: label }), input]); };
+    const more = [b.extras && 'Extras: ' + b.extras, b.estimate && 'Estimate shown: ' + b.estimate, b.details && 'Details: ' + b.details,
+      b.email && 'Email: ' + b.email, b.submitted && 'Requested: ' + new Date(b.submitted).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })].filter(Boolean);
+
+    return el('article', { className: 'card' + (b.status === 'Cancelled' ? ' cancelled' : '') }, [
+      el('div', { className: 'when' }, d ? [
+        el('div', { className: 'w', textContent: d.toLocaleDateString('en-GB', { weekday: 'short' }) }),
+        el('div', { className: 'd', textContent: d.getDate() }),
+        el('div', { className: 'm', textContent: d.toLocaleDateString('en-GB', { month: 'short' }) })
+      ] : [el('div', { className: 'w', textContent: '?' })]),
+      el('div', { className: 'body' }, [
+        el('div', { className: 'top' }, [el('h2', { textContent: b.kind || 'Event' }), el('span', { className: 'pill ' + b.status, textContent: b.status })]),
+        el('p', { className: 'who' }, [
+          b.name + (b.guests ? ' · ' + b.guests + ' guests' : '') + ' · ',
+          el('a', { href: 'tel:' + b.phone, textContent: b.phone }),
+          el('a', { href: 'https://wa.me/' + waNumber(b.phone), target: '_blank', rel: 'noopener noreferrer', textContent: 'WhatsApp' })
+        ]),
+        more.length ? el('details', {}, [el('summary', { textContent: 'More details' }), el('p', { textContent: more.join('\n') })]) : null,
+        el('div', { className: 'edit' }, [
+          field('Status', status), field('Agreed price', price), field('Deposit paid', deposit),
+          el('div', {}, [el('label', { textContent: 'Balance' }), bal]),
+          field('Notes', notes, 'notes'),
+          el('div', { className: 'save-row' }, [save, msg])
+        ])
+      ])
+    ]);
+  }
+
+  function logout(message) {
+    store.clear(); key = ''; bookings = [];
+    $('#app').hidden = true; $('#login').hidden = false;
+    $('#login-msg').textContent = message || ''; $('#pw').value = ''; $('#pw').focus();
+  }
+
+  $('#login-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    key = $('#pw').value; if (!key) return;
+    $('#login-btn').disabled = true; $('#login-msg').textContent = '';
+    try {
+      const j = await api({ action: 'list' });
+      if (!j.ok) { $('#login-msg').textContent = j.error === 'wrong_password' ? 'Wrong password. Please try again.' : 'Something went wrong. Please try again.'; return; }
+      store.set(key, $('#remember').checked);
+      bookings = j.bookings; start();
+    } catch { $('#login-msg').textContent = 'Could not connect. Check your internet and try again.'; }
+    finally { $('#login-btn').disabled = false; }
+  });
+
+  function start() {
+    $('#login').hidden = true; $('#app').hidden = false;
+    $('#updated').textContent = 'Updated ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    render();
+  }
+  $('#refresh').onclick = load;
+  $('#logout').onclick = () => logout();
+  $('#search').oninput = render;
+
+  // Add a booking (for phone or walk-in bookings)
+  $('#a-kind').replaceChildren(...KINDS.map(k => el('option', { value: k, textContent: k })));
+  $('#a-status').replaceChildren(...STATUSES.slice(0, 2).map(s => el('option', { value: s, textContent: s, selected: s === 'Confirmed' })));
+  $('#add-btn').onclick = () => { $('#add-form').reset(); $('#a-status').value = 'Confirmed'; $('#add-msg').textContent = ''; $('#add-dlg').showModal(); };
+  $('#add-cancel').onclick = () => $('#add-dlg').close();
+  $('#add-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData($('#add-form')));
+    if (!f.name.trim() || !f.phone.trim() || !f.date) { $('#add-msg').textContent = 'Please fill in the name, phone and date.'; return; }
+    const clash = bookings.find(b => active(b) && b.date === f.date);
+    if (clash && !$('#add-save').dataset.confirm) {
+      $('#add-msg').textContent = 'That date already has a booking (' + clash.name + '). Tap Save booking again to add it anyway.';
+      $('#add-save').dataset.confirm = '1'; return;
+    }
+    delete $('#add-save').dataset.confirm;
+    $('#add-save').disabled = true; $('#add-msg').textContent = 'Saving...';
+    try {
+      const j = await api({ action: 'add', ...f });
+      if (!j.ok) throw 0;
+      $('#add-dlg').close(); await load();
+    } catch { $('#add-msg').textContent = 'Not saved. Check your internet and try again.'; }
+    finally { $('#add-save').disabled = false; }
+  });
+  $('#add-form').addEventListener('input', () => { delete $('#add-save').dataset.confirm; });
+
+  if (key) { $('#login').hidden = true; $('#app').hidden = false; load(); } else $('#pw').focus();
+</script>
+</body>
+</html>
